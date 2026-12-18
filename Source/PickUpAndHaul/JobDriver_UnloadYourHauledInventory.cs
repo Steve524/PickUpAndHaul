@@ -101,11 +101,6 @@ public class JobDriver_UnloadYourHauledInventory : JobDriver
 					carriedThings.Remove(thing);
 				}
 
-				if (ModCompatibilityCheck.CombatExtendedIsActive)
-				{
-					CompatHelper.UpdateInventory(pawn);
-				}
-
 				thing.SetForbidden(false, false);
 			}
 		};
