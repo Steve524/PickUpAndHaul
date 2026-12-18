@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
 	<name>Pick Up And Haul</name>
-	<author>Mehni</author>
+	<author>Mehni, Uuugggg, Steve524</author>
 	<supportedVersions>
 		<li>1.0</li>
 		<li>1.1</li>
@@ -74,14 +74,14 @@
 	<loadAfter>
 		<li>brrainz.harmony</li>
 	</loadAfter>
-	<url>https://ludeon.com/forums/index.php?topic=35832</url>
+	<url>https://github.com/Steve524/PickUpAndHaul</url>
 	<description>"Greatest hauling mod ever" - Chicken Plucker
 
 Created by Mehni and Uuugggg (Alex Tearse-Doyle).
 
 &lt;b&gt;In memory of Alex "Uuugggg" Tearse-Doyle&lt;/b&gt;, who passed away on June 29, 2025. Alex co-built Pick Up And Haul and made dozens of mods that RimWorld players still use every day. With his family's blessing, the community carries his work forward, with his name on it as an original author. Thank you, Alex.
 
-	 v1.1.2¼
+Continued for RimWorld 1.7 by Steve524. This replaces the original Pick Up And Haul (same mod ID), so turn off Mehni's version before enabling this one. Existing saves carry over.
 
 Colonists will gather stuff in their inventory, then haul it all to a stockpile.
 
@@ -95,6 +95,7 @@ Fully compatible with Combat Extended. &lt;size=20&gt;Credits and thanks:&lt;/si
 - Chicken Plucker, for the preview image
 - Brrainz, for the amazing Harmony library
 - mlie, for keeping it warm
+- Steve524, for the 1.7 update and continued maintenance
 
 - Spanish translation, courtesy of mora145 and 53N4
 - Russian translation, courtesy of HanabishiRecca
@@ -108,6 +109,7 @@ Fully compatible with Combat Extended. &lt;size=20&gt;Credits and thanks:&lt;/si
 Ludeon: https://ludeon.com/forums/index.php?topic=35832
 Steam: http://steamcommunity.com/sharedfiles/filedetails/?id=1279012058
 GitHub: https://github.com/Mehni/PickUpAndHaul/releases
+Continued: https://github.com/Steve524/PickUpAndHaul
 
 	</description>
 </ModMetaData>

@@ -3,6 +3,8 @@
 
 Created by **Mehni** and **[Uuugggg](https://steamcommunity.com/id/uuugggg)** (Alex Tearse-Doyle).
 
+Continued for RimWorld 1.7 by Steve524. It keeps the original mod ID (`Mehni.PickUpAndHaul`), so it replaces the original: turn off Mehni's version first.
+
 > **In memory of Alex "Uuugggg" Tearse-Doyle**, who passed away on June 29, 2025.
 > Alex co-built Pick Up And Haul and made dozens of mods that RimWorld players still use every day. With his family's blessing, the community carries his work forward, with his name on it as an original author. Thank you, Alex.
 
