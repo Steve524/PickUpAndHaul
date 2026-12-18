@@ -97,13 +97,10 @@ The most common defect in a hauling mod is a change that works in a vanilla test
 
 Everything committed here ships to strangers or is read by them. No personal paths, machine details or private mod lists in committed files.
 
-These still point at upstream and must change before our first Workshop upload. Ask the developer before changing them:
+Our Workshop item is "Pick Up And Haul (Continued)"; its ID is in `About/PublishedFileId.txt`. Each release updates that item, never Mehni's.
 
-- `About/About.xml`: `packageId` (`Mehni.PickUpAndHaul`), `author`, `url`, `supportedVersions`. The new `author` must still name Mehni and Uuugggg.
-- `About/PublishedFileId.txt`: upstream's Workshop ID. Delete it so the first upload creates our own item.
-- `_PublisherPlus.xml`: upstream's publish exclusions, with their absolute paths.
-
-A new `packageId` is a new mod to RimWorld: say so in the description, and do not depend on players migrating saves automatically.
+- `packageId` stays `Mehni.PickUpAndHaul` on purpose: saves carry over, and Multiplayer Compat's patch is keyed to it. Players turn off Mehni's version first. Changing it makes a new mod to RimWorld; ask the developer first.
+- `author` must keep naming Mehni and Uuugggg.
 
 ## Where code lives
 
