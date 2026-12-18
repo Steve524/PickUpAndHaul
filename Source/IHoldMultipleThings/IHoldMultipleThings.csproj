@@ -3,18 +3,19 @@
 	<PropertyGroup>
 		<RootNamespace>IHoldMultipleThings</RootNamespace>
 		<AssemblyName>IHoldMultipleThings</AssemblyName>
-		<TargetFramework>net48</TargetFramework>
+		<TargetFramework>net10.0</TargetFramework>
 		<LangVersion>10.0</LangVersion>
 		<PlatformTarget>AnyCPU</PlatformTarget>
 		<Optimize>true</Optimize>
 		<DebugType>full</DebugType>
 		<ErrorReport>prompt</ErrorReport>
-		<OutputPath>..\..\1.6\Assemblies\</OutputPath>
+		<OutputPath>..\..\1.7\Assemblies\</OutputPath>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<GenerateDependencyFile>false</GenerateDependencyFile>
 		<PublicizeAsReferenceAssemblies>false</PublicizeAsReferenceAssemblies>
 		<WarningLevel>5</WarningLevel>
 	</PropertyGroup>
 	<ItemGroup>
-		<PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4518" />
+		<PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" />
 	</ItemGroup>
 </Project>
