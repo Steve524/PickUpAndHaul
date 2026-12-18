@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+using System.Reflection;
+using System.Reflection.Emit;
 using HarmonyLib;
 
 namespace PickUpAndHaul;
@@ -37,7 +38,7 @@ static class HarmonyPatches
 			postfix: new HarmonyMethod(typeof(HarmonyPatches), nameof(IdleJoy_Postfix)));
 
 		harmony.Patch(original: AccessTools.Method(typeof(ITab_Pawn_Gear), nameof(ITab_Pawn_Gear.DrawThingRow)),
-			transpiler: new HarmonyMethod(typeof(HarmonyPatches), nameof(GearTabHighlightTranspiler)));
+			transpiler: new HarmonyMethod(typeof(GearTabPatch), nameof(GearTabPatch.Transpiler)));
 
 		harmony.Patch(original: AccessTools.Method(typeof(WorkGiver_Haul), nameof(WorkGiver_Haul.ShouldSkip)),
 			prefix: new HarmonyMethod(typeof(HarmonyPatches), nameof(SkipCorpses_Prefix)));
@@ -134,34 +135,38 @@ static class HarmonyPatches
 	/// For animal hauling
 	/// </summary>
 	public static IEnumerable<CodeInstruction> JobGiver_Haul_TryGiveJob_Transpiler(IEnumerable<CodeInstruction> instructions)
-		=> instructions.MethodReplacer(HaulAIUtility.HaulToStorageJob, HaulToStorageJobByRace);
+		=> instructions.MethodReplacer(
+			AccessTools.Method(typeof(HaulAIUtility), nameof(HaulAIUtility.HaulToStorageJob), new[] { typeof(Pawn), typeof(Thing), typeof(bool) }),
+			AccessTools.Method(typeof(HarmonyPatches), nameof(HaulToStorageJobByRace)));
 
 	public static Job HaulToStorageJobByRace(Pawn p, Thing t, bool forced) => Settings.IsAllowedRace(p.RaceProps) ? HaulToInventoryJob(p, t, forced) : HaulAIUtility.HaulToStorageJob(p, t, forced);
 	private static Func<Pawn, Thing, bool, Job> HaulToInventoryJob => _haulToInventoryJob ??= new(((WorkGiver_Scanner)DefDatabase<WorkGiverDef>.GetNamed("HaulToInventory").Worker).JobOnThing);
 	private static Func<Pawn, Thing, bool, Job> _haulToInventoryJob;
+}
 
-	//ITab_Pawn_Gear
-	//private void DrawThingRow(ref float y, float width, Thing thing, bool inventory = false)
-	public static IEnumerable<CodeInstruction> GearTabHighlightTranspiler(IEnumerable<CodeInstruction> instructions, MethodBase method)
+/// <summary>Tints the gear tab's drop button for things hauled to inventory.</summary>
+static class GearTabPatch
+{
+	// ITab_Pawn_Gear.DrawThingRow(ref float y, float width, Thing thing, bool inventory):
+	// the first Color.white becomes GetColorForHauled(SelPawnForGear, thing).
+	public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase method)
 	{
-		var ColorWhite = AccessTools.PropertyGetter(typeof(Color), nameof(Color.white));
+		var white = AccessTools.PropertyGetter(typeof(Color), nameof(Color.white));
+		var thingArg = Array.FindIndex(method.GetParameters(), p => p.Name == "thing") + 1; // + 1 for `this`
 
 		var done = false;
 		foreach (var i in instructions)
 		{
-			//// Color color = flag ? Color.grey : Color.white;
-			if (!done && i.Calls(ColorWhite))
-			{
-				yield return FishTranspiler.This;
-				yield return FishTranspiler.CallPropertyGetter(typeof(ITab_Pawn_Gear), nameof(ITab_Pawn_Gear.SelPawnForGear));
-				yield return FishTranspiler.Argument(method, "thing");
-				yield return FishTranspiler.Call(GetColorForHauled);
-				done = true;
-			}
-			else
+			if (done || !i.Calls(white))
 			{
 				yield return i;
+				continue;
 			}
+			yield return new CodeInstruction(OpCodes.Ldarg_0);
+			yield return new CodeInstruction(OpCodes.Callvirt, AccessTools.PropertyGetter(typeof(ITab_Pawn_Gear), nameof(ITab_Pawn_Gear.SelPawnForGear)));
+			yield return CodeInstruction.LoadArgument(thingArg);
+			yield return CodeInstruction.Call(typeof(GearTabPatch), nameof(GetColorForHauled));
+			done = true;
 		}
 
 		if (!done)
