@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!-- Dev-only tests. Never shipped: Source/ is excluded from the Workshop upload.
+	     Game types load at run time from the installed game (see GameAssemblies.cs).
+	     Override with -p:RimWorldDir=... if your game lives elsewhere. -->
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<IsPackable>false</IsPackable>
+		<PublicizeAsReferenceAssemblies>false</PublicizeAsReferenceAssemblies>
+		<RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+		<PackageReference Include="xunit" Version="2.9.3" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+		<PackageReference Include="FsCheck.Xunit" Version="3.3.1" />
+		<PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" />
+		<PackageReference Include="Lib.Harmony" Version="3.0.0-rc.11" ExcludeAssets="runtime" />
+		<PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="all" />
+		<Publicize Include="Assembly-CSharp" />
+		<ProjectReference Include="..\PickUpAndHaul\PickUpAndHaul.csproj" />
+		<AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+			<_Parameter1>RimWorldDir</_Parameter1>
+			<_Parameter2>$(RimWorldDir)</_Parameter2>
+		</AssemblyAttribute>
+	</ItemGroup>
+</Project>
