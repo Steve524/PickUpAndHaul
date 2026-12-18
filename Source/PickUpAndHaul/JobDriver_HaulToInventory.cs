@@ -45,7 +45,7 @@ public class JobDriver_HaulToInventory : JobDriver
 
 				if (ModCompatibilityCheck.CombatExtendedIsActive)
 				{
-					countToPickUp = CompatHelper.CanFitInInventory(pawn, thing);
+					countToPickUp = thing.stackCount; // CE checks its own inventory limits
 				}
 
 				if (countToPickUp > 0)
@@ -54,11 +54,6 @@ public class JobDriver_HaulToInventory : JobDriver
 					var shouldMerge = takenToInventory.GetHashSet().Any(x => x.def == thing.def);
 					actor.inventory.GetDirectlyHeldThings().TryAdd(splitThing, shouldMerge);
 					takenToInventory.RegisterHauledItem(splitThing);
-
-					if (ModCompatibilityCheck.CombatExtendedIsActive)
-					{
-						CompatHelper.UpdateInventory(pawn);
-					}
 				}
 
 				//thing still remains, so queue up hauling if we can + end the current job (smooth/instant transition)

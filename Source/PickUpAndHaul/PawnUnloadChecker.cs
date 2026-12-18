@@ -20,33 +20,11 @@ public class PawnUnloadChecker
 			return;
 		}
 
-		if ((forced && job.TryMakePreToilReservations(pawn, false))
-			|| ((MassUtility.EncumbrancePercent(pawn) >= 0.90f || carriedThing.Count >= 1)
-			&& job.TryMakePreToilReservations(pawn, false)))
+		// A pawn holding hauled things always unloads: the unload driver's reservations always
+		// succeed, so `forced` no longer changes anything. It stays for callers in other mods.
+		if (job.TryMakePreToilReservations(pawn, false))
 		{
 			pawn.jobs.jobQueue.EnqueueFirst(job, JobTag.Misc);
-			return;
-		}
-
-		if (inventoryContainer.Count >= 1)
-		{
-			for (var i = 0; i < inventoryContainer.Count; i++)
-			{
-				var compRottable = inventoryContainer[i].TryGetComp<CompRottable>();
-
-				if (compRottable?.TicksUntilRotAtCurrentTemp < 30000)
-				{
-					pawn.jobs.jobQueue.EnqueueFirst(job, JobTag.Misc);
-					return;
-				}
-			}
-		}
-
-		if (Find.TickManager.TicksGame % 50 == 0 && inventoryContainer.Count < carriedThing.Count)
-		{
-			Verse.Log.Warning("[PickUpAndHaul] " + pawn + " inventory was found out of sync with haul index. Pawn will drop their inventory.");
-			carriedThing.Clear();
-			pawn.inventory.UnloadEverything = true;
 		}
 	}
 }

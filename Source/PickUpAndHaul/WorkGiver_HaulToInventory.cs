@@ -154,7 +154,6 @@ public class WorkGiver_HaulToInventory : WorkGiver_HaulGeneral
 		{
 			[storeTarget] = new(nextThing, capacityStoreCell)
 		};
-		//skipTargets = new() { storeTarget };
 		skipCells = new();
 		skipThings = new();
 		if (storeTarget.container != null)
@@ -436,7 +435,6 @@ public class WorkGiver_HaulToInventory : WorkGiver_HaulGeneral
 		return true;
 	}
 
-	//public static HashSet<StoreTarget> skipTargets;
 	public static HashSet<IntVec3> skipCells;
 	public static HashSet<Thing> skipThings;
 
@@ -585,11 +583,7 @@ public class WorkGiver_HaulToInventory : WorkGiver_HaulGeneral
 			}
 			else
 			{
-				//not supported. Seems dumb
-				continue;
-
-				//if (carrier != null && !carrier.Map.reachability.CanReach(intVec, iHaulDestination.Position, PathEndMode.ClosestTouch, TraverseParms.For(carrier)))
-				//	continue;
+				continue; // non-Thing haul destinations are not supported
 			}
 
 			num = num2;
