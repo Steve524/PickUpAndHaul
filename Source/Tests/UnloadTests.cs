@@ -25,8 +25,8 @@ public class UnloadTests
 	}
 
 	// Rules (4b1d68e, 31ea348, f24afbf): picking what to unload never throws, whatever the mix of defs
-	// (a def-based sort threw "Failed to compare"); a hauled stack that merged into another inventory
-	// stack is found by its def; and a straggler with no held match is returned as-is, which the next
+	// (a def-based sort threw "Failed to compare"); the pick always has the first def in sort order;
+	// a hauled stack that merged into another inventory stack is found by its def; and a straggler with no held match is returned as-is, which the next
 	// toil (PullItemFromInventory) discards. Something is always picked while anything is carried.
 	[Property]
 	public Property PicksAThingThePawnHolds(byte[] heldDefs, byte[] mergedDefs)
@@ -42,9 +42,8 @@ public class UnloadTests
 		var t = result.Thing;
 		var ok = carried.Count == 0 && held.Count == 0 && merged.Count == 0
 			? t is null
-			: t is not null && result.Count == t.stackCount
-				&& (held.Contains(t) || (!held.Any(h => h.def == t.def) && t.def.defName == firstDef))
-				&& (!held.Contains(t) || t.def.defName == firstDef || merged.Any(m => m.def.defName == firstDef));
+			: t is not null && result.Count == t.stackCount && t.def.defName == firstDef
+				&& (held.Contains(t) || !held.Any(h => h.def == t.def));
 		return ok.Label($"result={t?.def.defName}#{t?.thingIDNumber} first={firstDef} held={held.Count} merged={merged.Count}");
 	}
 }

@@ -15,6 +15,20 @@ public class HoldMultipleThings_Support
 	// A storage comp on the cell's slot group parent wins, then any thing on the cell.
 	// ReSharper disable SuspiciousTypeConversion.Global
 	private static IHoldMultipleThings.IHoldMultipleThings HolderAt(IntVec3 storeCell, Map map)
-		=> (map.haulDestinationManager.SlotGroupParentAt(storeCell) as ThingWithComps)?.AllComps.OfType<IHoldMultipleThings.IHoldMultipleThings>().FirstOrDefault()
-		?? storeCell.GetThingList(map).OfType<IHoldMultipleThings.IHoldMultipleThings>().FirstOrDefault();
+	{
+		if ((map.haulDestinationManager.SlotGroupParentAt(storeCell) as ThingWithComps)?
+			.AllComps.FirstOrDefault(x => x is IHoldMultipleThings.IHoldMultipleThings) is IHoldMultipleThings.IHoldMultipleThings comp)
+		{
+			return comp;
+		}
+
+		foreach (var t in storeCell.GetThingList(map))
+		{
+			if (t is IHoldMultipleThings.IHoldMultipleThings holder)
+			{
+				return holder;
+			}
+		}
+		return null;
+	}
 }
