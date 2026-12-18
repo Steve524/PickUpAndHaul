@@ -298,3 +298,12 @@ __pycache__/
 *.odx.cs
 *.xsd.cs
 /Assemblies/0Harmony.xml
+
+# Local agent harness config: machine-specific, never commit.
+.claude/
+.agents/
+.codex/
+.cursor/
+.muse/
+.mcp.json
+opencode.json
