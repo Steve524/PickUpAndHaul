@@ -1,6 +1,11 @@
 # PickUpAndHaul
 "Greatest hauling mod ever" - Chicken Plucker
 
+Created by **Mehni** and **[Uuugggg](https://steamcommunity.com/id/uuugggg)** (Alex Tearse-Doyle).
+
+> **In memory of Alex "Uuugggg" Tearse-Doyle**, who passed away on June 29, 2025.
+> Alex co-built Pick Up And Haul and made dozens of mods that RimWorld players still use every day. With his family's blessing, the community carries his work forward, with his name on it as an original author. Thank you, Alex.
+
 Colonists will gather stuff in their inventory, then haul it all to a stockpile.
 
 This hauling mod will greatly increase hauling efficiency, because pawns can now carry more than one gun or t-shirt. Those smart and intelligent colonists can use their inventory! You gotta see it to believe it.
@@ -30,7 +35,8 @@ Fully Combat Extended compatible. Backpacks, bulk, mass - it all works.
 - Maintenance mode.
 
 ## Credits and thanks:
-- [Uuugggg aka AlexTD](https://steamcommunity.com/id/uuugggg/myworkshopfiles/?appid=294100&p=1&numperpage=30). I cannot thank you enough for your massive contributions to Pick Up and Haul.
+- **Mehni**, creator of Pick Up And Haul.
+- **[Uuugggg aka AlexTD](https://steamcommunity.com/id/uuugggg/myworkshopfiles/?appid=294100&p=1&numperpage=30)**, co-creator. I cannot thank you enough for your massive contributions to Pick Up and Haul.
 - [erdelf](https://ko-fi.com/erdelf), without whom this mod would not be possible
 - Zorba, Why_is_that and Dingo for code and advice
 - Chicken Plucker, for the preview image
